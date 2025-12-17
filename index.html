@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RYZEN STORE - Official Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000; overflow: hidden;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+        }
+        
+        /* Animasi Latar Belakang Bintang */
+        #stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* Desain Kartu Utama */
+        .card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid #00f2ff;
+            box-shadow: 0 0 25px #00f2ff, inset 0 0 15px #00f2ff;
+            padding: 30px; border-radius: 25px; text-align: center;
+            width: 380px; color: #00f2ff; z-index: 10;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        h1 { font-size: 28px; text-shadow: 0 0 10px #00f2ff; margin-bottom: 20px; font-weight: 900; letter-spacing: 2px; }
+        p { font-weight: 700; font-size: 15px; margin-bottom: 25px; color: #fff; line-height: 1.5; }
+        
+        /* Gaya Tombol */
+        .btn-list { display: flex; flex-direction: column; gap: 12px; }
+        button {
+            background: transparent; color: #00f2ff; border: 2px solid #00f2ff;
+            padding: 14px; cursor: pointer; font-weight: 800; border-radius: 15px;
+            text-transform: uppercase; transition: 0.3s; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        button:hover { background: #00f2ff; color: #000; box-shadow: 0 0 20px #00f2ff; transform: scale(1.03); }
+
+        /* Notifikasi Melayang */
+        .notif-kapsul {
+            display: none; position: fixed; top: 30px; background: #00f2ff; color: #000; 
+            padding: 15px 35px; font-weight: 900; border-radius: 50px; 
+            box-shadow: 0 0 30px #00f2ff; z-index: 9999; animation: slideDown 0.4s ease;
+        }
+
+        /* Variasi Tombol Khusus */
+        .btn-discord-join { background: #5865F2; border: none; color: white; margin-top: 20px; width: 100%; }
+        .btn-discord-join:hover { background: #4752c4; color: white; box-shadow: 0 0 20px #5865F2; }
+        .btn-keluar { border: 2px solid #ff0055; color: #ff0055; }
+        .btn-tiktok { border: 2px solid #fff; color: #fff; margin-top: 10px; }
+        .btn-tiktok:hover { background: #fff; color: #000; box-shadow: 0 0 20px #fff; }
+
+        /* Teks Amanah & Copyright */
+        .pesan-amanah { margin-top: 15px; font-size: 13px; font-style: italic; color: #fff; opacity: 0.9; font-weight: 600; }
+        .watermark { margin-top: 15px; font-size: 12px; font-weight: 600; opacity: 0.6; color: #00f2ff; }
+
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideDown { from { top: -50px; } to { top: 30px; } }
+
+        /* Tabel Testimoni */
+        .table-container { border: 2px solid #00f2ff; border-radius: 18px; overflow: hidden; margin-bottom: 15px; background: rgba(0, 242, 255, 0.1); }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #00f2ff; color: #000; padding: 12px; font-weight: 900; }
+        td { border-top: 1px solid #00f2ff; padding: 15px; text-align: left; font-weight: 700; color: #fff; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <audio id="welcomeMusic" loop><source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxTok"><source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxMegah"><source src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3" type="audio/mpeg"></audio>
+
+    <canvas id="stars"></canvas>
+    <div id="notifAdmin" class="notif-kapsul">MENGHUBUNGKAN KE ADMIN...</div>
+    <div id="notifDiscord" class="notif-kapsul">MEMBUKA DISCORD GRUP...</div>
+
+    <div id="page1" class="card">
+        <h1>RYZEN STORE</h1>
+        <p>SELAMAT DATANG DI TOKO KAMI.<br>MAU CARI ITEM ATAU AKUN IMPIAN?</p>
+        <div class="btn-list">
+            <button onclick="startApp()">YA</button>
+            <button class="btn-keluar" onclick="suara('sfxTok'); pindah('page1', 'pageTolak')">TIDAK</button>
+        </div>
+        <div class="watermark">Form : RYZEN STORE</div>
+    </div>
+
+    <div id="pageTolak" class="card hidden">
+        <h1>STAY COOL!</h1>
+        <p>KALAU BELUM MAU BELI, BISA KEMBALI KE BERANDA DULU 🙏<br>TAPI KALAU MAU CHECKOUT, PENCET YA!</p>
+        <div class="btn-list">
+            <button onclick="suara('sfxTok'); pindah('pageTolak', 'page1')">KEMBALI KE BERANDA</button>
+            <button class="btn-tiktok" onclick="suara('sfxTok'); bukaTiktok()">
+                <i class="fab fa-tiktok"></i> KEMBALI KE TIKTOK
+            </button>
+        </div>
+        <div class="watermark">Form : RYZEN STORE</div>
+    </div>
+
+    <div id="page2" class="card hidden">
+        <h1>RYZEN STORE</h1>
+        <div class="btn-list">
+            <button onclick="suara('sfxMegah'); prosesDiscord()">SELL SECRET FISH</button>
+            <button onclick="suara('sfxMegah'); prosesAkun()">SELL ACCOUNT ROF GHOSTFIN</button>
+            <button onclick="suara('sfxMegah'); pindah('page2', 'page5')">CEK TESTIMONI</button>
+            <button class="btn-keluar" onclick="suara('sfxTok'); pindah('page2', 'page1')">KEMBALI</button>
+        </div>
+        <button class="btn-discord-join" onclick="suara('sfxMegah'); prosesDiscord()">
+            <i class="fab fa-discord"></i> JOIN DISCORD GRUP
+        </button>
+        <div class="pesan-amanah">
+            "Pure Amanah, No Drama. RYZEN STORE hadir untuk memberikan layanan terbaik tanpa merugikan pembeli. Hasil maksimal, proses minimal. 🙏"
+        </div>
+        <div class="watermark">Form : RYZEN STORE</div>
+    </div>
+
+    <div id="page4" class="card hidden">
+        <h1>AKUN GHOSTFIN</h1>
+        <p>PILIH ADMIN UNTUK TRANSAKSI AMAN</p>
+        <div class="btn-list">
+            <button onclick="suara('sfxMegah'); prosesDiscord()">HUBUNGI ADMIN</button>
+            <button class="btn-keluar" onclick="suara('sfxTok'); pindah('page4', 'page2')">KEMBALI</button>
+        </div>
+        <div class="watermark">Form : RYZEN STORE</div>
+    </div>
+
+    <div id="page5" class="card hidden" style="width: 420px;">
+        <h1>TESTIMONIAL</h1>
+        <div class="table-container">
+            <table>
+                <thead><tr><th width="20%">NO</th><th>KETERANGAN</th></tr></thead>
+                <tbody><tr><td align="center">1</td><td>Sukses!! Trade El Maja 596,3KG To Worm Fish Maxton</td></tr></tbody>
+            </table>
+        </div>
+        <button class="btn-keluar" onclick="suara('sfxTok'); pindah('page5', 'page2')">KEMBALI</button>
+        <div class="watermark">Form : RYZEN STORE</div>
+    </div>
+
+    <script>
+        const linkDiscord = "https://discord.gg/VgwZfDh6";
+
+        function startApp() {
+            const music = document.getElementById('welcomeMusic');
+            music.volume = 0.4;
+            music.play().catch(() => {});
+            suara('sfxTok');
+            pindah('page1', 'page2');
+        }
+
+        function suara(id) {
+            const sfx = document.getElementById(id);
+            sfx.currentTime = 0;
+            sfx.play().catch(() => {});
+        }
+
+        function pindah(dari, ke) {
+            document.getElementById(dari).classList.add('hidden');
+            document.getElementById(ke).classList.remove('hidden');
+        }
+
+        function prosesAkun() {
+            const n = document.getElementById('notifAdmin');
+            n.style.display = 'block';
+            setTimeout(() => { n.style.display = 'none'; pindah('page2', 'page4'); }, 2000);
+        }
+
+        function prosesDiscord() {
+            const n = document.getElementById('notifDiscord');
+            n.style.display = 'block';
+            setTimeout(() => { n.style.display = 'none'; window.open(linkDiscord, '_blank'); }, 1500);
+        }
+
+        function bukaTiktok() { window.location.href = "https://www.tiktok.com"; }
+
+        // Animasi Bintang Bergerak
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const starArray = [];
+        for(let i=0; i<150; i++) {
+            starArray.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                s: Math.random() * 2,
+                v: Math.random() * 0.5 + 0.2
+            });
+        }
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00f2ff";
+            starArray.forEach(st => {
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, st.s, 0, Math.PI * 2);
+                ctx.fill();
+                st.y += st.v;
+                if(st.y > canvas.height) st.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
